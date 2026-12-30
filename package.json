@@ -1,0 +1,33 @@
+{
+  "name": "novaripple",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first supply chain stress-testing simulator",
+  "license": "Apache-2.0",
+  "author": "Milad Ahmadi (MiladNova)",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @novaripple/web",
+    "build:libs": "npm run build -w @novaripple/engine && npm run build -w @novaripple/importer",
+    "build": "npm run build:libs && npm run build -w @novaripple/cli && npm run build -w @novaripple/mcp && npm run build -w @novaripple/web",
+    "test": "npm run build:libs && npm run test -w @novaripple/engine && npm run test -w @novaripple/importer && npm run test -w @novaripple/cli && npm run test -w @novaripple/mcp",
+    "test:e2e": "npm run test:e2e -w @novaripple/web",
+    "lint": "eslint .",
+    "typecheck": "npm run build:libs && npm run typecheck -w @novaripple/engine && npm run typecheck -w @novaripple/importer && npm run typecheck -w @novaripple/cli && npm run typecheck -w @novaripple/mcp && npm run typecheck -w @novaripple/web",
+    "preview": "npm run preview -w @novaripple/web"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "tsx": "^4.23.18",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.79.0"
+  }
+}

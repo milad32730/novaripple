@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "id": "tpl-single",
+  "name": "Single-supplier manufacturer components",
+  "description": "Synthetic smaller network that demonstrates a single point of failure. Figures are invented.",
+  "currency": "EUR",
+  "startDate": "2026-04-01",
+  "horizonDays": 90,
+  "seed": 32730,
+  "skus": [
+    {
+      "id": "BRKT",
+      "name": "Mounting bracket"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "SUP-ONLY",
+      "name": "Sole component plant",
+      "type": "supplier",
+      "region": "Czechia",
+      "x": 100,
+      "y": 200
+    },
+    {
+      "id": "SUP-ALT",
+      "name": "Alternate plant",
+      "type": "supplier",
+      "region": "Austria",
+      "x": 100,
+      "y": 340
+    },
+    {
+      "id": "WH-PLANT",
+      "name": "Plant warehouse",
+      "type": "warehouse",
+      "region": "Germany",
+      "x": 320,
+      "y": 220
+    },
+    {
+      "id": "CU-LINE-A",
+      "name": "Assembly line A",
+      "type": "customer",
+      "region": "Germany",
+      "x": 560,
+      "y": 120
+    },
+    {
+      "id": "CU-LINE-B",
+      "name": "Assembly line B",
+      "type": "customer",
+      "region": "Germany",
+      "x": 560,
+      "y": 300
+    }
+  ],
+  "lanes": [
+    {
+      "id": "LN-ONLY-WH",
+      "from": "SUP-ONLY",
+      "to": "WH-PLANT",
+      "skuIds": [
+        "GIFT",
+        "TOY"
+      ],
+      "leadTimeDays": 7,
+      "lateProbability": 0.1,
+      "maxExtraDelayDays": 3,
+      "dailyCapacity": 40,
+      "transportCost": 2.2,
+      "priority": 1,
+      "allocationWeight": 1
+    },
+    {
+      "id": "LN-ALT-WH",
+      "from": "SUP-ALT",
+      "to": "WH-PLANT",
+      "skuIds": [
+        "GIFT",
+        "TOY"
+      ],
+      "leadTimeDays": 4,
+      "lateProbability": 0.05,
+      "maxExtraDelayDays": 1,
+      "dailyCapacity": 24,
+      "transportCost": 3.4,
+      "priority": 2,
+      "allocationWeight": 1,
+      "standby": true
+    },
+    {
+      "id": "LN-WH-A",
+      "from": "WH-PLANT",
+      "to": "CU-LINE-A",
+      "skuIds": [
+        "GIFT",
+        "TOY"
+      ],
+      "leadTimeDays": 1,
+      "lateProbability": 0.02,
+      "maxExtraDelayDays": 1,
+      "dailyCapacity": 20,
+      "transportCost": 0.8,
+      "priority": 1,
+      "allocationWeight": 1
+    },
+    {
+      "id": "LN-WH-B",
+      "from": "WH-PLANT",
+      "to": "CU-LINE-B",
+      "skuIds": [
+        "GIFT",
+        "TOY"
+      ],
+      "leadTimeDays": 1,
+      "lateProbability": 0.02,
+      "maxExtraDelayDays": 1,
+      "dailyCapacity": 20,
+      "transportCost": 0.8,
+      "priority": 1,
+      "allocationWeight": 1
+    }
+  ],
+  "inventory": [
+    {
+      "nodeId": "WH-PLANT",
+      "skuId": "BRKT",
+      "onHand": 160,
+      "reorderPoint": 90,
+      "orderUpTo": 200,
+      "holdingCost": 0.05
+    },
+    {
+      "nodeId": "CU-LINE-A",
+      "skuId": "BRKT",
+      "onHand": 24,
+      "reorderPoint": 12,
+      "orderUpTo": 30,
+      "holdingCost": 0.08
+    },
+    {
+      "nodeId": "CU-LINE-B",
+      "skuId": "BRKT",
+      "onHand": 20,
+      "reorderPoint": 10,
+      "orderUpTo": 28,
+      "holdingCost": 0.08
+    }
+  ],
+  "demand": [
+    {
+      "customerId": "CU-LINE-A",
+      "skuId": "BRKT",
+      "meanDailyDemand": 6,
+      "variability": 0.2,
+      "lostMargin": 14,
+      "unitPrice": 18.6
+    },
+    {
+      "customerId": "CU-LINE-B",
+      "skuId": "BRKT",
+      "meanDailyDemand": 5,
+      "variability": 0.2,
+      "lostMargin": 14,
+      "unitPrice": 18.6
+    }
+  ],
+  "supplierOffers": [
+    {
+      "supplierId": "SUP-ONLY",
+      "skuId": "BRKT",
+      "unitCost": 4.6,
+      "dailyCapacity": 30
+    },
+    {
+      "supplierId": "SUP-ALT",
+      "skuId": "BRKT",
+      "unitCost": 5.8,
+      "dailyCapacity": 18
+    }
+  ],
+  "initialShipments": [
+    {
+      "laneId": "LN-ONLY-WH",
+      "skuId": "BRKT",
+      "quantity": 28,
+      "arrivalDay": 5,
+      "acquisitionCost": 4.6
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sole-supplier-outage",
+      "name": "Close the sole supplier",
+      "disruptions": [
+        {
+          "id": "d-sole",
+          "type": "supplier_outage",
+          "supplierId": "SUP-ONLY",
+          "startDay": 8,
+          "endDay": 28
+        }
+      ],
+      "recoveryActions": []
+    }
+  ]
+}

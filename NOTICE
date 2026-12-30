@@ -1,0 +1,27 @@
+NovaRipple
+Copyright 2026 Milad Ahmadi (MiladNova)
+
+This product includes software developed by Milad Ahmadi (MiladNova).
+
+Trademark notice
+----------------
+The names NovaRipple and MiladNova, and the MiladNova logo, are trademarks of
+Milad Ahmadi. The Apache License, Version 2.0 does not grant permission to use
+these trade names, trademarks, or logos except as required for reasonable and
+customary use in describing the origin of the Work and reproducing the content
+of this NOTICE file. This notice does not restrict the rights granted by the
+Apache License.
+
+Bundled fonts
+-------------
+This product bundles the following fonts under the SIL Open Font License 1.1:
+
+- Outfit, Copyright 2021 The Outfit Project Authors
+- IBM Plex Sans, Copyright 2019 IBM Corp.
+
+License texts are included in apps/web/public/licenses/.
+
+Map data
+--------
+The bicycle network map uses simplified country outlines from Natural Earth
+1:110m Admin 0 countries. Natural Earth data is in the public domain.

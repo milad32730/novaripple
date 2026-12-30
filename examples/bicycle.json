@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 1,
+  "id": "tpl-bicycle",
+  "name": "European bicycle distributor",
+  "description": "Synthetic demonstration network for a European bicycle distributor. All figures are invented for simulation, not operational data.",
+  "currency": "EUR",
+  "startDate": "2026-03-01",
+  "horizonDays": 90,
+  "seed": 32730,
+  "skus": [
+    {
+      "id": "CITY",
+      "name": "City bicycle"
+    },
+    {
+      "id": "FOLD",
+      "name": "Folding bicycle"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "SUP-OVERSEAS",
+      "name": "Overseas factory",
+      "type": "supplier",
+      "region": "East Asia",
+      "x": 78,
+      "y": 86
+    },
+    {
+      "id": "SUP-REGIONAL",
+      "name": "Regional factory",
+      "type": "supplier",
+      "region": "Poland",
+      "x": 724,
+      "y": 248
+    },
+    {
+      "id": "SUP-STANDBY",
+      "name": "Standby supplier",
+      "type": "supplier",
+      "region": "Netherlands",
+      "x": 132,
+      "y": 268
+    },
+    {
+      "id": "WH-RTM",
+      "name": "Rotterdam DC",
+      "type": "warehouse",
+      "region": "Netherlands",
+      "x": 318,
+      "y": 236
+    },
+    {
+      "id": "WH-HAM",
+      "name": "Hamburg warehouse",
+      "type": "warehouse",
+      "region": "Germany",
+      "x": 488,
+      "y": 118
+    },
+    {
+      "id": "WH-LYO",
+      "name": "Lyon warehouse",
+      "type": "warehouse",
+      "region": "France",
+      "x": 352,
+      "y": 408
+    },
+    {
+      "id": "CU-AMS",
+      "name": "Amsterdam hub",
+      "type": "customer",
+      "region": "Netherlands",
+      "x": 248,
+      "y": 118
+    },
+    {
+      "id": "CU-BER",
+      "name": "Berlin hub",
+      "type": "customer",
+      "region": "Germany",
+      "x": 612,
+      "y": 168
+    },
+    {
+      "id": "CU-PAR",
+      "name": "Paris hub",
+      "type": "customer",
+      "region": "France",
+      "x": 188,
+      "y": 392
+    },
+    {
+      "id": "CU-MIL",
+      "name": "Milan hub",
+      "type": "customer",
+      "region": "Italy",
+      "x": 500,
+      "y": 468
+    }
+  ],
+  "lanes": [
+    {
+      "id": "LN-OV-RTM",
+      "from": "SUP-OVERSEAS",
+      "to": "WH-RTM",
+      "skuIds": [
+        "CITY",
+        "FOLD"
+      ],
+      "leadTimeDays": 9,
+      "lateProbability": 0.12,
+      "maxExtraDelayDays": 4,
+      "dailyCapacity": 80,
+      "transportCost": 18,
+      "priority": 1,
+      "allocationWeight": 1
+    },
+    {
+      "id": "LN-RG-RTM",
+      "from": "SUP-REGIONAL",
+      "to": "WH-RTM",
+      "skuIds": [
+        "CITY",
+        "FOLD"
+      ],
+      "leadTimeDays": 5,
+      "lateProbability": 0.06,
+      "maxExtraDelayDays": 2,
+      "dailyCapacity": 8,
+      "transportCost": 26,
+      "priority": 2,
+      "allocationWeight": 1
+    },
+    {
+      "id": "LN-SB-RTM",
+      "from": "SUP-STANDBY",
+      "to": "WH-RTM",
+      "skuIds": [
+        "CITY",
+        "FOLD"
+      ],
+      "leadTimeDays": 3,
+      "lateProbability": 0.04,
+      "maxExtraDelayDays": 1,
+      "dailyCapacity": 36,
+      "transportCost": 34,
+      "priority": 3,
+      "allocationWeight": 1,
+      "standby": true
+    },
+    {
+      "id": "LN-RTM-HAM",
+      "from": "WH-RTM",
+      "to": "WH-HAM",
+      "skuIds": [
+        "CITY",
+        "FOLD"
+      ],
+      "leadTimeDays": 2,
+      "lateProbability": 0.05,
+      "maxExtraDelayDays": 1,
+      "dailyCapacity": 40,
+      "transportCost": 6,
+      "priority": 1,
+      "allocationWeight": 1
+    },
+    {
+      "id": "LN-RTM-LYO",
+      "from": "WH-RTM",
+      "to": "WH-LYO",
+      "skuIds": [
+        "CITY",
+        "FOLD"
+      ],
+      "leadTimeDays": 3,
+      "lateProbability": 0.05,
+      "maxExtraDelayDays": 1,
+      "dailyCapacity": 40,
+      "transportCost": 7,
+      "priority": 1,
+      "allocationWeight": 1
+    },
+    {
+      "id": "LN-RG-HAM",
+      "from": "SUP-REGIONAL",
+      "to": "WH-HAM",
+      "skuIds": [
+        "CITY",
+        "FOLD"
+      ],
+      "leadTimeDays": 6,
+      "lateProbability": 0.08,
+      "maxExtraDelayDays": 2,
+      "dailyCapacity": 16,
+      "transportCost": 28,
+      "priority": 2,
+      "allocationWeight": 1
+    },
+    {
+      "id": "LN-HAM-AMS",
+      "from": "WH-HAM",
+      "to": "CU-AMS",
+      "skuIds": [
+        "CITY",
+        "FOLD"
+      ],
+      "leadTimeDays": 1,
+      "lateProbability": 0.03,
+      "maxExtraDelayDays": 1,
+      "dailyCapacity": 24,
+      "transportCost": 3,
+      "priority": 1,
+      "allocationWeight": 1
+    },
+    {
+      "id": "LN-HAM-BER",
+      "from": "WH-HAM",
+      "to": "CU-BER",
+      "skuIds": [
+        "CITY",
+        "FOLD"
+      ],
+      "leadTimeDays": 2,
+      "lateProbability": 0.04,
+      "maxExtraDelayDays": 1,
+      "dailyCapacity": 24,
+      "transportCost": 4,
+      "priority": 1,
+      "allocationWeight": 1
+    },
+    {
+      "id": "LN-LYO-PAR",
+      "from": "WH-LYO",
+      "to": "CU-PAR",
+      "skuIds": [
+        "CITY",
+        "FOLD"
+      ],
+      "leadTimeDays": 2,
+      "lateProbability": 0.04,
+      "maxExtraDelayDays": 1,
+      "dailyCapacity": 24,
+      "transportCost": 4,
+      "priority": 1,
+      "allocationWeight": 1
+    },
+    {
+      "id": "LN-LYO-MIL",
+      "from": "WH-LYO",
+      "to": "CU-MIL",
+      "skuIds": [
+        "CITY",
+        "FOLD"
+      ],
+      "leadTimeDays": 2,
+      "lateProbability": 0.05,
+      "maxExtraDelayDays": 1,
+      "dailyCapacity": 22,
+      "transportCost": 5,
+      "priority": 1,
+      "allocationWeight": 1
+    },
+    {
+      "id": "LN-RTM-AMS",
+      "from": "WH-RTM",
+      "to": "CU-AMS",
+      "skuIds": [
+        "CITY",
+        "FOLD"
+      ],
+      "leadTimeDays": 2,
+      "lateProbability": 0.04,
+      "maxExtraDelayDays": 1,
+      "dailyCapacity": 16,
+      "transportCost": 5,
+      "priority": 2,
+      "allocationWeight": 1
+    }
+  ],
+  "inventory": [
+    {
+      "nodeId": "WH-RTM",
+      "skuId": "CITY",
+      "onHand": 78,
+      "reorderPoint": 155,
+      "orderUpTo": 225,
+      "holdingCost": 0.18
+    },
+    {
+      "nodeId": "WH-RTM",
+      "skuId": "FOLD",
+      "onHand": 28,
+      "reorderPoint": 58,
+      "orderUpTo": 88,
+      "holdingCost": 0.22
+    },
+    {
+      "nodeId": "WH-HAM",
+      "skuId": "CITY",
+      "onHand": 70,
+      "reorderPoint": 40,
+      "orderUpTo": 90,
+      "holdingCost": 0.2
+    },
+    {
+      "nodeId": "WH-HAM",
+      "skuId": "FOLD",
+      "onHand": 28,
+      "reorderPoint": 16,
+      "orderUpTo": 40,
+      "holdingCost": 0.24
+    },
+    {
+      "nodeId": "WH-LYO",
+      "skuId": "CITY",
+      "onHand": 64,
+      "reorderPoint": 38,
+      "orderUpTo": 86,
+      "holdingCost": 0.2
+    },
+    {
+      "nodeId": "WH-LYO",
+      "skuId": "FOLD",
+      "onHand": 26,
+      "reorderPoint": 15,
+      "orderUpTo": 38,
+      "holdingCost": 0.24
+    },
+    {
+      "nodeId": "CU-AMS",
+      "skuId": "CITY",
+      "onHand": 14,
+      "reorderPoint": 10,
+      "orderUpTo": 24,
+      "holdingCost": 0.28
+    },
+    {
+      "nodeId": "CU-AMS",
+      "skuId": "FOLD",
+      "onHand": 8,
+      "reorderPoint": 4,
+      "orderUpTo": 12,
+      "holdingCost": 0.32
+    },
+    {
+      "nodeId": "CU-BER",
+      "skuId": "CITY",
+      "onHand": 14,
+      "reorderPoint": 12,
+      "orderUpTo": 26,
+      "holdingCost": 0.28
+    },
+    {
+      "nodeId": "CU-BER",
+      "skuId": "FOLD",
+      "onHand": 8,
+      "reorderPoint": 4,
+      "orderUpTo": 12,
+      "holdingCost": 0.32
+    },
+    {
+      "nodeId": "CU-PAR",
+      "skuId": "CITY",
+      "onHand": 14,
+      "reorderPoint": 12,
+      "orderUpTo": 28,
+      "holdingCost": 0.28
+    },
+    {
+      "nodeId": "CU-PAR",
+      "skuId": "FOLD",
+      "onHand": 9,
+      "reorderPoint": 5,
+      "orderUpTo": 13,
+      "holdingCost": 0.32
+    },
+    {
+      "nodeId": "CU-MIL",
+      "skuId": "CITY",
+      "onHand": 14,
+      "reorderPoint": 9,
+      "orderUpTo": 22,
+      "holdingCost": 0.28
+    },
+    {
+      "nodeId": "CU-MIL",
+      "skuId": "FOLD",
+      "onHand": 7,
+      "reorderPoint": 4,
+      "orderUpTo": 11,
+      "holdingCost": 0.32
+    }
+  ],
+  "demand": [
+    {
+      "customerId": "CU-AMS",
+      "skuId": "CITY",
+      "meanDailyDemand": 4,
+      "variability": 0.25,
+      "lostMargin": 85,
+      "unitPrice": 295
+    },
+    {
+      "customerId": "CU-AMS",
+      "skuId": "FOLD",
+      "meanDailyDemand": 1.4,
+      "variability": 0.3,
+      "lostMargin": 110,
+      "unitPrice": 370
+    },
+    {
+      "customerId": "CU-BER",
+      "skuId": "CITY",
+      "meanDailyDemand": 5,
+      "variability": 0.25,
+      "lostMargin": 85,
+      "unitPrice": 295
+    },
+    {
+      "customerId": "CU-BER",
+      "skuId": "FOLD",
+      "meanDailyDemand": 1.6,
+      "variability": 0.3,
+      "lostMargin": 110,
+      "unitPrice": 370
+    },
+    {
+      "customerId": "CU-PAR",
+      "skuId": "CITY",
+      "meanDailyDemand": 5.5,
+      "variability": 0.28,
+      "lostMargin": 90,
+      "unitPrice": 300
+    },
+    {
+      "customerId": "CU-PAR",
+      "skuId": "FOLD",
+      "meanDailyDemand": 1.8,
+      "variability": 0.3,
+      "lostMargin": 115,
+      "unitPrice": 375
+    },
+    {
+      "customerId": "CU-MIL",
+      "skuId": "CITY",
+      "meanDailyDemand": 3.5,
+      "variability": 0.25,
+      "lostMargin": 80,
+      "unitPrice": 290
+    },
+    {
+      "customerId": "CU-MIL",
+      "skuId": "FOLD",
+      "meanDailyDemand": 1.2,
+      "variability": 0.3,
+      "lostMargin": 105,
+      "unitPrice": 365
+    }
+  ],
+  "supplierOffers": [
+    {
+      "supplierId": "SUP-OVERSEAS",
+      "skuId": "CITY",
+      "unitCost": 210,
+      "dailyCapacity": 40
+    },
+    {
+      "supplierId": "SUP-OVERSEAS",
+      "skuId": "FOLD",
+      "unitCost": 260,
+      "dailyCapacity": 18
+    },
+    {
+      "supplierId": "SUP-REGIONAL",
+      "skuId": "CITY",
+      "unitCost": 248,
+      "dailyCapacity": 3
+    },
+    {
+      "supplierId": "SUP-REGIONAL",
+      "skuId": "FOLD",
+      "unitCost": 305,
+      "dailyCapacity": 1
+    },
+    {
+      "supplierId": "SUP-STANDBY",
+      "skuId": "CITY",
+      "unitCost": 228,
+      "dailyCapacity": 20
+    },
+    {
+      "supplierId": "SUP-STANDBY",
+      "skuId": "FOLD",
+      "unitCost": 286,
+      "dailyCapacity": 10
+    }
+  ],
+  "initialShipments": [
+    {
+      "laneId": "LN-OV-RTM",
+      "skuId": "CITY",
+      "quantity": 38,
+      "arrivalDay": 3,
+      "acquisitionCost": 210
+    },
+    {
+      "laneId": "LN-OV-RTM",
+      "skuId": "CITY",
+      "quantity": 38,
+      "arrivalDay": 6,
+      "acquisitionCost": 210
+    },
+    {
+      "laneId": "LN-OV-RTM",
+      "skuId": "FOLD",
+      "quantity": 12,
+      "arrivalDay": 4,
+      "acquisitionCost": 260
+    },
+    {
+      "laneId": "LN-RTM-HAM",
+      "skuId": "CITY",
+      "quantity": 8,
+      "arrivalDay": 2
+    },
+    {
+      "laneId": "LN-RTM-LYO",
+      "skuId": "CITY",
+      "quantity": 8,
+      "arrivalDay": 3
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "close-main-supplier",
+      "name": "Close the main supplier",
+      "disruptions": [
+        {
+          "id": "d-overseas-outage",
+          "type": "supplier_outage",
+          "supplierId": "SUP-OVERSEAS",
+          "startDay": 8,
+          "endDay": 28
+        }
+      ],
+      "recoveryActions": []
+    }
+  ]
+}
