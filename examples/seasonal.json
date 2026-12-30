@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "id": "tpl-seasonal",
+  "name": "Seasonal retail surge",
+  "description": "Synthetic e-commerce network with limited warehouse capacity and a holiday demand spike. Figures are invented.",
+  "currency": "EUR",
+  "startDate": "2026-11-01",
+  "horizonDays": 60,
+  "seed": 32730,
+  "skus": [
+    {
+      "id": "GIFT",
+      "name": "Gift set"
+    },
+    {
+      "id": "TOY",
+      "name": "Toy kit"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "SUP-NORTH",
+      "name": "Northern mill",
+      "type": "supplier",
+      "region": "Sweden",
+      "x": 90,
+      "y": 120
+    },
+    {
+      "id": "SUP-SOUTH",
+      "name": "Southern mill",
+      "type": "supplier",
+      "region": "Portugal",
+      "x": 90,
+      "y": 300
+    },
+    {
+      "id": "WH-ECOM",
+      "name": "E-com warehouse",
+      "type": "warehouse",
+      "region": "Belgium",
+      "x": 320,
+      "y": 210
+    },
+    {
+      "id": "CU-WEB",
+      "name": "Web demand pool",
+      "type": "customer",
+      "region": "EU online",
+      "x": 560,
+      "y": 120
+    },
+    {
+      "id": "CU-MKT",
+      "name": "Marketplace pool",
+      "type": "customer",
+      "region": "EU marketplaces",
+      "x": 560,
+      "y": 300
+    }
+  ],
+  "lanes": [
+    {
+      "id": "LN-N-WH",
+      "from": "SUP-NORTH",
+      "to": "WH-ECOM",
+      "skuIds": [
+        "GIFT",
+        "TOY"
+      ],
+      "leadTimeDays": 4,
+      "lateProbability": 0.08,
+      "maxExtraDelayDays": 2,
+      "dailyCapacity": 50,
+      "transportCost": 4,
+      "priority": 1,
+      "allocationWeight": 1
+    },
+    {
+      "id": "LN-S-WH",
+      "from": "SUP-SOUTH",
+      "to": "WH-ECOM",
+      "skuIds": [
+        "GIFT",
+        "TOY"
+      ],
+      "leadTimeDays": 6,
+      "lateProbability": 0.1,
+      "maxExtraDelayDays": 3,
+      "dailyCapacity": 40,
+      "transportCost": 3.5,
+      "priority": 2,
+      "allocationWeight": 1
+    },
+    {
+      "id": "LN-WH-WEB",
+      "from": "WH-ECOM",
+      "to": "CU-WEB",
+      "skuIds": [
+        "GIFT",
+        "TOY"
+      ],
+      "leadTimeDays": 1,
+      "lateProbability": 0.04,
+      "maxExtraDelayDays": 1,
+      "dailyCapacity": 36,
+      "transportCost": 1.2,
+      "priority": 1,
+      "allocationWeight": 1
+    },
+    {
+      "id": "LN-WH-MKT",
+      "from": "WH-ECOM",
+      "to": "CU-MKT",
+      "skuIds": [
+        "GIFT",
+        "TOY"
+      ],
+      "leadTimeDays": 2,
+      "lateProbability": 0.05,
+      "maxExtraDelayDays": 1,
+      "dailyCapacity": 30,
+      "transportCost": 1.4,
+      "priority": 1,
+      "allocationWeight": 1
+    }
+  ],
+  "inventory": [
+    {
+      "nodeId": "WH-ECOM",
+      "skuId": "GIFT",
+      "onHand": 180,
+      "reorderPoint": 90,
+      "orderUpTo": 220,
+      "holdingCost": 0.08
+    },
+    {
+      "nodeId": "WH-ECOM",
+      "skuId": "TOY",
+      "onHand": 140,
+      "reorderPoint": 70,
+      "orderUpTo": 180,
+      "holdingCost": 0.07
+    },
+    {
+      "nodeId": "CU-WEB",
+      "skuId": "GIFT",
+      "onHand": 40,
+      "reorderPoint": 24,
+      "orderUpTo": 55,
+      "holdingCost": 0.1
+    },
+    {
+      "nodeId": "CU-WEB",
+      "skuId": "TOY",
+      "onHand": 30,
+      "reorderPoint": 18,
+      "orderUpTo": 42,
+      "holdingCost": 0.1
+    },
+    {
+      "nodeId": "CU-MKT",
+      "skuId": "GIFT",
+      "onHand": 28,
+      "reorderPoint": 16,
+      "orderUpTo": 40,
+      "holdingCost": 0.1
+    },
+    {
+      "nodeId": "CU-MKT",
+      "skuId": "TOY",
+      "onHand": 22,
+      "reorderPoint": 12,
+      "orderUpTo": 32,
+      "holdingCost": 0.1
+    }
+  ],
+  "demand": [
+    {
+      "customerId": "CU-WEB",
+      "skuId": "GIFT",
+      "meanDailyDemand": 8,
+      "variability": 0.3,
+      "lostMargin": 12,
+      "unitPrice": 18.4
+    },
+    {
+      "customerId": "CU-WEB",
+      "skuId": "TOY",
+      "meanDailyDemand": 6,
+      "variability": 0.3,
+      "lostMargin": 10,
+      "unitPrice": 15.1
+    },
+    {
+      "customerId": "CU-MKT",
+      "skuId": "GIFT",
+      "meanDailyDemand": 5,
+      "variability": 0.28,
+      "lostMargin": 11,
+      "unitPrice": 17.4
+    },
+    {
+      "customerId": "CU-MKT",
+      "skuId": "TOY",
+      "meanDailyDemand": 4,
+      "variability": 0.28,
+      "lostMargin": 9,
+      "unitPrice": 14.1
+    }
+  ],
+  "supplierOffers": [
+    {
+      "supplierId": "SUP-NORTH",
+      "skuId": "GIFT",
+      "unitCost": 6.4,
+      "dailyCapacity": 28
+    },
+    {
+      "supplierId": "SUP-NORTH",
+      "skuId": "TOY",
+      "unitCost": 5.1,
+      "dailyCapacity": 22
+    },
+    {
+      "supplierId": "SUP-SOUTH",
+      "skuId": "GIFT",
+      "unitCost": 5.9,
+      "dailyCapacity": 24
+    },
+    {
+      "supplierId": "SUP-SOUTH",
+      "skuId": "TOY",
+      "unitCost": 4.8,
+      "dailyCapacity": 18
+    }
+  ],
+  "initialShipments": [
+    {
+      "laneId": "LN-N-WH",
+      "skuId": "GIFT",
+      "quantity": 20,
+      "arrivalDay": 3,
+      "acquisitionCost": 6.4
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "holiday-spike",
+      "name": "Holiday demand spike",
+      "disruptions": [
+        {
+          "id": "d-holiday",
+          "type": "demand_change",
+          "factor": 1.5,
+          "startDay": 20,
+          "endDay": 40
+        }
+      ],
+      "recoveryActions": []
+    }
+  ]
+}

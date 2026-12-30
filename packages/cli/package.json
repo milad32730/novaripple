@@ -1,0 +1,24 @@
+{
+  "name": "@novaripple/cli",
+  "version": "1.0.0",
+  "description": "Command-line interface for the NovaRipple simulation engine",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "novaripple": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node ../../scripts/bundle-cli.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@novaripple/engine": "*",
+    "@novaripple/importer": "*"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

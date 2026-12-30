@@ -1,0 +1,32 @@
+{
+  "name": "@novaripple/importer",
+  "version": "1.0.0",
+  "description": "CSV, workbook, JSON, and Inventory Intelligence import for NovaRipple",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@novaripple/engine": "*",
+    "papaparse": "5.7.2",
+    "exceljs": "4.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/papaparse": "5.5.3",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}
